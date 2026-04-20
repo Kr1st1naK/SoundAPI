@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Player</title>
+  <link rel="stylesheet" href="soundapi.css">
+</head>
+<body>
+
+  <div class="player">
+    <h2>Audio Player</h2>
+
+    <div class="section">
+      <label for="audio-file">Load file:</label>
+      <input type="file" id="audio-file" accept="audio/*">
+    </div>
+
+    <p id="track-name">No file loaded</p>
+
+    <canvas id="visualizer" width="480" height="60"></canvas>
+
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="time-display">
+      <span id="current-time">0:00</span> / <span id="total-time">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="btn-skip-back">-10s</button>
+      <button id="btn-play">Play</button>
+      <button id="btn-skip-fwd">+10s</button>
+    </div>
+
+    <div class="section">
+      <label for="volume-slider">Volume:</label>
+      <input type="range" id="volume-slider" min="0" max="100" value="80">
+      <span id="volume-display">80%</span>
+    </div>
+
+    <div class="section">
+      <button id="btn-loop">Loop: Off</button>
+    </div>
+
+    <div class="section">
+      <label>Speed:</label>
+      <button class="speed-btn" data-speed="0.5">0.5x</button>
+      <button class="speed-btn active" data-speed="1">1x</button>
+      <button class="speed-btn" data-speed="1.5">1.5x</button>
+      <button class="speed-btn" data-speed="2">2x</button>
+    </div>
+
+    <p class="hint">
+      Space = play/pause &nbsp;|&nbsp; L = loop &nbsp;|&nbsp;
+      &larr;&rarr; = skip &nbsp;|&nbsp; &uarr;&darr; = volume
+    </p>
+
+  </div>
+
+  <script src="soundapi.js"></script>
+
+</body>
+</html>
